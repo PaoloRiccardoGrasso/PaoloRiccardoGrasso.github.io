@@ -8,6 +8,8 @@ const navMenu = document.getElementById('nav-menu'),
 if (navToggle) {
     navToggle.addEventListener('click', () => {
         navMenu.classList.add('show-menu')
+        navToggle.setAttribute('aria-expanded','true')
+        navClose.focus()
     })
 }
 
@@ -16,6 +18,7 @@ if (navToggle) {
 if (navClose) {
     navClose.addEventListener('click', () => {
         navMenu.classList.remove('show-menu')
+    navToggle.setAttribute('aria-expanded','false')
     })
 }
 
@@ -26,6 +29,7 @@ const navLink = document.querySelectorAll('.nav__link')
 const linkAction = () => {
     const navMenu = document.getElementById('nav-menu')
     navMenu.classList.remove('show-menu')
+    navToggle.setAttribute('aria-expanded','false')
 }
 navLink.forEach(n => n.addEventListener('click', linkAction))
 
@@ -141,48 +145,46 @@ themeButton.addEventListener('click', () => {
 })
 
 /*=============== SCROLL REVEAL ANIMATION ===============*/
-if (typeof ScrollReveal === 'function') {
+if (typeof ScrollReveal === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const sr = ScrollReveal({
     origin: 'top',
     distance: '60px',
-    duration: 2500,
-    delay: 400
+    duration: 650,
+    delay: 60
 });
 
-sr.reveal('.home__perfil, .about__image, .contact__mail', { origin: 'right' });
+sr.reveal('.home__perfil, .about__image', { origin: 'right' });
+sr.reveal('.contact__mail', { origin: 'bottom', distance: '18px' });
 sr.reveal('.home__name, .home__info, .about__container .section__title-1, .about__info, .contact__social, .contact__data', { origin: 'left' });
 sr.reveal('.services__card, .projects__card', { interval: 100 });
 }
 
-
-
-
-
-
-const cursor = document.querySelectorAll(".cursor");
-const links = document.querySelectorAll(".link");
-
-window.addEventListener("mousemove", (e) => {
-  
-  let x = e.pageX;
-  let y = e.pageY;
-  
-  cursor.forEach(el => {
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
-    
-    links.forEach(link => {
-      link.addEventListener("mouseenter", () => {
-        el.classList.add("hover");
-      })
-      link.addEventListener("mouseleave", () => {
-        el.classList.remove("hover");
-      })
+for (const control of [themeButton, navToggle, navClose]) {
+    control.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            control.click()
+        }
     })
-    
-  })
-  
+}
+navClose.addEventListener('click', () => navToggle.focus())
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navMenu.classList.contains('show-menu')) navClose.click()
 })
 
-
-
+const pointers = document.querySelectorAll('.cursor')
+const desktop = matchMedia('(min-width: 1150px) and (pointer: fine)')
+const hidePointer = () => document.body.classList.remove('custom-pointer')
+document.addEventListener('pointermove', event => {
+    if (!desktop.matches || event.pointerType !== 'mouse' || !pointers.length) return hidePointer()
+    document.body.classList.add('custom-pointer')
+    const interactive = !!event.target.closest('a,button,[role="button"],label,select')
+    pointers.forEach(point => {
+        point.style.left = event.clientX + 'px'
+        point.style.top = event.clientY + 'px'
+        point.classList.toggle('hover', interactive)
+    })
+})
+document.documentElement.addEventListener('pointerleave', hidePointer)
+window.addEventListener('blur', hidePointer)
+desktop.addEventListener('change', hidePointer)

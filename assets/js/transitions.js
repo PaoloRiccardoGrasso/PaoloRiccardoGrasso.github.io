@@ -6,7 +6,7 @@
     if (reduced.matches) reveal();
     else requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(reveal, 250)));
   }
-  window.addEventListener('pageshow', reveal);
+  window.addEventListener('pageshow', event => { if (event.persisted) reveal(); });
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;

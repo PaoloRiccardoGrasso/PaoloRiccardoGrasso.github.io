@@ -23,7 +23,7 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css?v=transition1">
+   <link rel="stylesheet" href="assets/css/styles.css?v=cv2027">
 
    <title>Home - Paolo Riccardo Grasso</title>
 </head>
@@ -65,7 +65,7 @@
             </ul>
 
             <!-- Close button -->
-            <div class="nav__close" id="nav-close">
+            <div class="nav__close" id="nav-close" role="button" tabindex="0" aria-label="Chiudi menu">
                <i class="ri-close-line"></i>
             </div>
          </div>
@@ -73,10 +73,10 @@
          <div class="nav__buttons">
 
             <!-- Tema -->
-            <i class="ri-moon-line change-theme" id="theme-button"></i>
+            <i class="ri-moon-line change-theme" id="theme-button" role="button" tabindex="0" aria-label="Cambia tema"></i>
 
             <!-- Toggle button-->
-            <div class="nav__toggle" id="nav-toggle">
+            <div class="nav__toggle" id="nav-toggle" role="button" tabindex="0" aria-controls="nav-menu" aria-expanded="false" aria-label="Apri menu">
                <i class="ri-menu-4-line"></i>
             </div>
          </div>
@@ -93,7 +93,7 @@
 
             <div class="home__perfil">
                <div class="home__image">
-                  <img src="assets/img/home-perfil.jpg" alt="image" class="home__img">
+                  <img src="assets/img/home-perfil.jpg" alt="Paolo Riccardo Grasso" class="home__img">
                   <div class="home__shadow"></div>
 
                   <img src="assets/img/curved-arrow.svg" alt="" class="home__arrow">
@@ -104,22 +104,16 @@
 
 
                <div class="home__social">
-                  <a href="https://www.instagram.com/paologr1280/" target="_blank" class="home__social-link link">
-                     <i class="ri-instagram-line"></i>
-                  </a>
+                  <a href="https://www.instagram.com/paologr1280/" target="_blank" class="home__social-link link" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
                   <a href="https://www.linkedin.com/in/paoloriccardograsso/" target="_blank"
-                     class="home__social-link link">
-                     <i class="ri-linkedin-box-line"></i>
-                  </a>
-                  <a href="https://github.com/PaoloRiccardoGrasso/" target="_blank" class="home__social-link link">
-                     <i class="ri-github-line"></i>
-                  </a>
+                     class="home__social-link link" aria-label="Linkedin"><i class="ri-linkedin-box-line"></i></a>
+                  <a href="https://github.com/PaoloRiccardoGrasso/" target="_blank" class="home__social-link link" aria-label="Github"><i class="ri-github-line"></i></a>
                </div>
             </div>
 
             <div class="home__info">
                <p class="home__description">
-                  <b id="animated-text">Frontend Developer</b>, Con competenza nello sviluppo di applicazioni,
+                  <b id="animated-text">Frontend Developer</b>. Con le mie competenze nello sviluppo di applicazioni
                   realizzo progetti garantendo qualità e affidabilità.
                </p>
 
@@ -158,7 +152,7 @@
                      }
                   }
 
-                  setInterval(changeText, 2000);
+                  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(changeText, 4000);
                </script>
 
 
@@ -184,7 +178,7 @@
 
             <div class="about__perfil">
                <div class="about__image">
-                  <img src="assets/img/about-perfil.jpg" alt="image" class="about__img">
+                  <img src="assets/img/about-perfil.jpg" alt="Paolo Riccardo Grasso" class="about__img">
 
 
                   <div class="about__shadow"></div>
@@ -198,10 +192,7 @@
 
             <div class="about__info">
                <p class="about__description">
-                  Come studente appassionato di <b id="testo_animato">sviluppo web e app</b>, espando costantemente le
-                  mie
-                  competenze e realizzando progetti di alta qualità.
-                  Ho acquisito una preziosa esperienza attraverso progetti personali.
+                  Studio Ingegneria informatica all’Università degli Studi della Basilicata. Nei miei progetti approfondisco <b id="testo_animato">lo sviluppo web e di app</b>.
                </p>
 
                <script>
@@ -240,7 +231,7 @@
                      }
                   }
 
-                  setInterval(changeText, 2000);
+                  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(changeText, 4000);
                </script>
 
                <ul class="about__list">
@@ -251,13 +242,11 @@
                </ul>
 
                <div class="about__buttons">
-                  <a href="assets/img/CV_GRASSOPAOLORICCARDO.pdf" target="_blank" rel="noopener noreferrer" class="button link">
+                  <a href="assets/img/CV_GRASSOPAOLORICCARDO.pdf?v=2" target="_blank" rel="noopener noreferrer" class="button link">
                      <i class="ri-download-fill"></i> Scarica il mio CV
                   </a>
 
-                  <a href="https://www.linkedin.com/in/paoloriccardograsso/" target="_blank" class="button__ghost link">
-                     <i class="ri-linkedin-box-line"></i>
-                  </a>
+                  <a href="https://www.linkedin.com/in/paoloriccardograsso/" target="_blank" class="button__ghost link" aria-label="Linkedin"><i class="ri-linkedin-box-line"></i></a>
                </div>
             </div>
          </div>
@@ -334,7 +323,7 @@
 
          <article class="case-study container projects__card">
             <a class="case-preview link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">
-               <img src="assets/img/anilis.jpg" width="1320" height="880" loading="lazy" alt="Apri il sito ANILIS in una nuova scheda">
+               <img src="assets/img/anilis.webp" width="1896" height="861" loading="lazy" alt="Apri il sito ANILIS in una nuova scheda">
             </a>
             <div class="case-copy">
                <p class="projects__subtitle">Sito istituzionale multilingue</p>
@@ -386,13 +375,13 @@
                   <input type="hidden" name="user_oggetto" id="oggetto">
                   <div class="contact__group">
                      <div class="contact__box">
-                        <input type="text" name="user_name" class="contact__input link" id="name" required
+                        <input type="text" autocomplete="name" name="user_name" class="contact__input link" id="name" required
                            placeholder="Nome">
                         <label for="name" class="contact__label">Nome</label>
                      </div>
 
                      <div class="contact__box">
-                        <input type="email" name="user_email" class="contact__input link" id="email" required
+                        <input type="email" autocomplete="email" name="user_email" class="contact__input link" id="email" required
                            placeholder="Indirizzo Email">
                         <label for="email" class="contact__label">Indirizzo Email</label>
                      </div>
@@ -429,17 +418,11 @@
                   </div>
 
                   <div class="contact__social-links">
-                     <a href="https://www.facebook.com/profile.php?id=100072118479682&ref=ig_profile_ac" target="_blank" class="contact__social-link link">
-                        <i class="ri-facebook-box-line"></i>
-                     </a>
+                     <a href="https://www.facebook.com/profile.php?id=100072118479682&ref=ig_profile_ac" target="_blank" class="contact__social-link link" aria-label="Facebook"><i class="ri-facebook-box-line"></i></a>
 
-                     <a href="https://www.instagram.com/paologr1280/" target="_blank" class="contact__social-link link">
-                        <i class="ri-instagram-line"></i>
-                     </a>
+                     <a href="https://www.instagram.com/paologr1280/" target="_blank" class="contact__social-link link" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
 
-                     <a href="https://www.linkedin.com/in/paoloriccardograsso/" target="_blank" class="contact__social-link link">
-                        <i class="ri-linkedin-box-line"></i>
-                     </a>
+                     <a href="https://www.linkedin.com/in/paoloriccardograsso/" target="_blank" class="contact__social-link link" aria-label="Linkedin"><i class="ri-linkedin-box-line"></i></a>
                   </div>
 
                </div>
@@ -485,7 +468,7 @@
    </footer>
 
    <!--========== SCROLL UP ==========-->
-   <a href="#" class="scrollup link" id="scroll-up">
+   <a href="#" class="scrollup link" id="scroll-up" aria-label="Torna in alto">
       <i class="ri-arrow-up-line"></i>
    </a>
 
@@ -499,8 +482,8 @@
 
 
    <!--=============== MAIN JS ===============-->
-   <script src="assets/js/main.js?v=transition1"></script>
-<script src="assets/js/transitions.js?v=transition1"></script>
+   <script src="assets/js/main.js?v=cv2027"></script>
+<script src="assets/js/transitions.js?v=cv2027"></script>
 </body>
 
 </html>

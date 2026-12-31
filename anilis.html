@@ -6,11 +6,12 @@
 <title>ANILIS | Paolo Riccardo Grasso</title>
 <meta name="description" content="Il progetto web ANILIS nel portfolio di Paolo Riccardo Grasso.">
 <link rel="icon" href="assets/img/shorticon.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.min.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=transition1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=cv2027">
 <script>setTimeout(function(){document.documentElement.classList.remove('page-enter')},1500)</script>
 </head>
 <body>
+<div class="cursor outer" aria-hidden="true"></div><div class="cursor inner" aria-hidden="true"></div>
 <div class="page-loader" aria-hidden="true"><span class="nav__logo-circle">P</span></div>
 <header class="header" id="header">
 
@@ -41,7 +42,7 @@
             </ul>
 
             <!-- Close button -->
-            <div class="nav__close" id="nav-close">
+            <div class="nav__close" id="nav-close" role="button" tabindex="0" aria-label="Chiudi menu">
                <i class="ri-close-line"></i>
             </div>
          </div>
@@ -49,10 +50,10 @@
          <div class="nav__buttons">
 
             <!-- Tema -->
-            <i class="ri-moon-line change-theme" id="theme-button"></i>
+            <i class="ri-moon-line change-theme" id="theme-button" role="button" tabindex="0" aria-label="Cambia tema"></i>
 
             <!-- Toggle button-->
-            <div class="nav__toggle" id="nav-toggle">
+            <div class="nav__toggle" id="nav-toggle" role="button" tabindex="0" aria-controls="nav-menu" aria-expanded="false" aria-label="Apri menu">
                <i class="ri-menu-4-line"></i>
             </div>
          </div>
@@ -64,23 +65,18 @@
 <div class="container">
 <a class="projects__link link" href="index.html#progetti"><i class="ri-arrow-left-line"></i> Tutti i progetti</a>
 <h1 class="section__title-1"><span>ANILIS</span></h1>
-<p class="project-detail__intro">Sito istituzionale per l’Associazione nazionale interpreti LIS.</p>
-<a href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer" class="project-detail__preview">
-<img src="assets/img/anilis.jpg" alt="Homepage del sito ANILIS">
+<p class="project-detail__intro">Per l’Associazione nazionale interpreti LIS ho realizzato un portale multilingue. Chi cerca un interprete di Lingua dei Segni Italiana può trovarlo nella propria regione. I soci possono consultare documenti, notizie e procedure di iscrizione.</p>
+<a href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer" class="project-detail__preview link">
+<img src="assets/img/anilis.webp" alt="Homepage del sito ANILIS">
 </a>
 <div class="project-detail__actions">
 <a class="button link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">Visita il sito <i class="ri-arrow-right-up-line"></i></a>
 <a class="button__ghost link" href="index.html?tipo=Preventivo&amp;categoria=Sito%20web#contattami">Chiedi un preventivo</a>
 </div>
-<div class="project-detail__cards">
-<article class="services__card"><div class="services__content"><h2 class="services__title">Il progetto</h2><p class="services__description">Un portale multilingue che presenta l’associazione e raccoglie notizie e documenti.</p></div></article>
-<article class="services__card"><div class="services__content"><h2 class="services__title">Funzionalità</h2><p class="services__description">Ricerca degli interpreti, informazioni regionali e istruzioni per le iscrizioni.</p></div></article>
-<article class="services__card"><div class="services__content"><h2 class="services__title">Navigazione</h2><p class="services__description">Interfaccia adattabile a smartphone e computer, con attenzione alla leggibilità.</p></div></article>
-</div>
 </div>
 </section>
 </main>
 <footer class="footer"><div class="footer__container container"><span class="footer__copy">© Paolo Riccardo Grasso</span></div></footer>
-<script src="assets/js/main.js?v=transition1"></script>
-<script src="assets/js/transitions.js?v=transition1"></script>
+<script src="assets/js/main.js?v=cv2027"></script>
+<script src="assets/js/transitions.js?v=cv2027"></script>
 </body></html>
