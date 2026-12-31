@@ -1888,14 +1888,14 @@ body:not(.dark-theme) .tech-strip {
 .showcase-external:hover i,.showcase-quote a:hover i { transform:translateX(4px); }
 #showcase-view { margin:auto; background:#161618; border:none; max-width:94vw; max-height:96dvh; cursor:auto; }
 #showcase-view::backdrop {background:#080b13dc;}
-#showcase-view img {max-height:80dvh; width:auto; margin:auto;}
+
 .showcase-tools {display:flex; align-items:center; padding:.6rem; gap:.45rem;}
 .showcase-tools form {margin-left:auto;}
 .showcase-tools button {border:none; background:none; color:white; font:600 .94rem var(--body-font); padding:.65rem .85rem; cursor:pointer;}
 .showcase-tools button[aria-pressed=true] {background:#2456bc;}
 .showcase-tools form button {font-size:1.5rem; padding:.2rem .7rem;}
 html:has(#showcase-view[open]) {overflow:hidden;}
-body:has(#showcase-view[open]) .cursor {display:none;}
+
 @media(max-width:900px) {
   #progetti .showcase {grid-template-columns:1fr;}
   .showcase-copy {max-width:62ch;}
@@ -1905,3 +1905,61 @@ body:has(#showcase-view[open]) .cursor {display:none;}
   .showcase-actions {gap:1rem; font-size:.875rem;}
   .showcase-actions .button {padding:1rem .75rem;}
 }
+
+/* Anteprime con barra fissa */
+#showcase-view { width:min(94vw,1350px); overflow:visible; }
+.showcase-stage {
+  display:grid; overflow:hidden; background:radial-gradient(ellipse,#303640,#101217);
+  height:min(76dvh, max(42vw, 55dvh));
+}
+.showcase-stage img {
+  grid-area:1/1; width:100%; height:100%; min-height:0; object-fit:contain;
+  transition:opacity .32s ease, transform .44s cubic-bezier(.2,.8,.2,1);
+}
+.showcase-stage {grid-template:100% / 100%;}
+.showcase-stage img[aria-hidden=true] {opacity:0; transform:translateX(-5%) scale(.94); pointer-events:none;}
+.showcase-stage img:last-child[aria-hidden=true] {transform:translateX(5%) scale(.94);}
+.showcase-tools {position:relative; isolation:isolate;}
+.showcase-tools [data-screen] {width:6rem;}
+.showcase-tools button[aria-pressed=true] {background:transparent;}
+.showcase-tools::before {
+  content:""; position:absolute; z-index:-1; left:.6rem; width:6rem; height:2.55rem;
+  background:#2456bc; transition:transform .32s cubic-bezier(.2,.8,.2,1);
+}
+[data-mode=mobile] .showcase-tools::before {transform:translateX(6.45rem);}
+.custom-pointer #showcase-view, .custom-pointer #showcase-view button, .custom-pointer #showcase-view::backdrop {cursor:none;}
+#showcase-view .outer {border-color:#fffd; box-shadow:0 0 0 1px #0007;}
+#showcase-view .inner {background:#ffffff42;}
+#showcase-view .inner.hover {background:#9abfff55;}
+#showcase-view .cursor.hover {transform:translate(-50%,-50%) scale(1.38);}
+@media (max-width:600px) {
+  .showcase-stage {height: min(74dvh, 185vw);}
+}
+@media (max-height:450px) { .showcase-stage {height:65dvh;} }
+
+/* Transizione tra pagine */
+.page-loader {
+  background-color:#0b0f17; color:#f8f6ef;
+  background-image:linear-gradient(#789bff0b 1px, transparent 1px),linear-gradient(90deg,#789bff0b 1px,transparent 1px);
+  background-size:32px 32px; transition:opacity .26s,visibility .26s;
+}
+.signal {position:relative; width:min(90vw,540px); display:grid; place-items:center;}
+.signal svg {width:100%; color:#5374a7; stroke-width:1.5;}
+.signal .packet {stroke:#7be6ff; stroke-width:3; stroke-linecap:round; stroke-dasharray:13 100;}
+.signal .nav__logo-circle {
+  position:absolute; width:clamp(44px,12vw,70px); height:auto; aspect-ratio:1;
+  background:#f7f5ef; color:#10131a; font:bold 2rem var(--body-font);
+  box-shadow:0 0 0 6px #101624,0 0 0 7px #3a6abe,0 0 50px #286ae066;
+}
+.terminal { position:absolute; top:calc(100% + 24px); white-space:nowrap; font:600 15px/1.5 Consolas,monospace; }
+.terminal b {color:#81dffa;}
+.terminal i {display:inline-block;width:.55em;height:1em;background:#81dffa;vertical-align:middle;margin-left:.35em;}
+@keyframes data-flow {to{stroke-dashoffset:-226;}}
+@keyframes caret-blink {50%{opacity:0;}}
+@keyframes preview-in {from{opacity:0;transform:translateY(12px) scale(.98);}}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.page-enter,.page-leaving) .packet {animation:data-flow 1s linear infinite;}
+  :is(.page-enter,.page-leaving) .terminal i {animation:caret-blink .55s steps(1) infinite;}
+  #showcase-view[open] .showcase-stage {animation:preview-in .3s ease-out;}
+}
+.motion-off .showcase-stage, .motion-off .showcase-stage img, .motion-off .showcase-tools::before {animation:none!important;transition:none;}

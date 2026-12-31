@@ -2,6 +2,18 @@
 <html lang="it">
 
 <head>
+<script>
+  try {
+    const incoming = sessionStorage.getItem('portfolio-destination')
+    sessionStorage.removeItem('portfolio-destination')
+    if ((incoming === location.href || location.pathname.endsWith('/anilis.html')) &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        localStorage.getItem('network-motion') !== 'off') {
+      document.documentElement.classList.add('page-enter')
+      setTimeout(() => document.documentElement.classList.remove('page-enter'), 3000)
+    }
+  } catch {}
+</script>
    
 
 <!-- Google tag (gtag.js) -->
@@ -23,7 +35,7 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css?v=showcase1">
+   <link rel="stylesheet" href="assets/css/styles.css?v=signal1">
 
    <title>Home - Paolo Riccardo Grasso</title>
 </head>
@@ -31,7 +43,23 @@
 
 <body>
    <canvas id="network" aria-hidden="true"></canvas>
-   <div class="page-loader" aria-hidden="true"><span class="nav__logo-circle">P</span></div>
+   <div class="page-loader" aria-hidden="true">
+      <div class="signal">
+         <svg viewBox="0 0 540 140" fill="none" stroke="currentColor">
+            <g id="wires">
+               <path d="M12 70H240 M64 20H125L175 70 M64 120H125L175 70 M144 8L206 70 M144 132L206 70"/>
+               <g fill="currentColor">
+                  <circle cx="12" cy="70" r="4"/><circle cx="64" cy="20" r="4"/><circle cx="64" cy="120" r="4"/>
+                  <circle cx="144" cy="8" r="3"/><circle cx="144" cy="132" r="3"/><circle cx="175" cy="70" r="4"/>
+               </g>
+               <path class="packet" d="M64 20H125L175 70H240 M12 70H240 M144 132L206 70H240"/>
+            </g>
+            <use href="#wires" transform="translate(540 0) scale(-1 1)"/>
+         </svg>
+         <span class="nav__logo-circle">P</span>
+         <div class="terminal"><b>&gt;_</b> <span>connect('portfolio')</span><i></i></div>
+      </div>
+   </div>
 
    <div class="cursor outer"></div>
    <div class="cursor inner"></div>
@@ -372,9 +400,12 @@
                <button type="button" data-screen="mobile" aria-pressed="false">Mobile</button>
                <form method="dialog"><button aria-label="Chiudi anteprima">×</button></form>
             </div>
-            <img src="assets/img/anilis.webp" alt="Homepage ANILIS su computer">
+            <div class="showcase-stage">
+               <img src="assets/img/anilis.webp" alt="Homepage ANILIS su computer">
+               <img src="assets/img/anilis-mobile.jpg" alt="Homepage ANILIS su smartphone" aria-hidden="true">
+            </div>
          </dialog>
-         <script src="assets/js/showcase.js"></script>
+         <script src="assets/js/showcase.js?v=signal1"></script>
       </section>
 
       <!--==================== CONTACT ====================-->
@@ -523,7 +554,7 @@
 
    <!--=============== MAIN JS ===============-->
    <script src="assets/js/main.js?v=cv2027"></script>
-<script src="assets/js/transitions.js?v=cv2027"></script>
+<script src="assets/js/transitions.js?v=signal1"></script>
 <script src="assets/js/network.js?v=1"></script>
 </body>
 
