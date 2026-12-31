@@ -1964,3 +1964,8 @@ html:has(#showcase-view[open]) {overflow:hidden;}
   #showcase-view[open] .showcase-stage {animation:preview-in .3s ease-out;}
 }
 .motion-off .showcase-stage, .motion-off .showcase-stage img, .motion-off .showcase-tools::before {animation:none!important;transition:none;}
+
+body:not(.dark-theme) .portrait-dark, .dark-theme .portrait-light { display:none; }
+.home__img { width:100%; aspect-ratio:1728 / 2472; }
+.about__img { width:100%; aspect-ratio:1728 / 2474; }
+.dark-theme .about__img { border-color:#373737; }
