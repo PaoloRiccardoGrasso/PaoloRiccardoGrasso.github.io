@@ -23,13 +23,14 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css?v=cursor3">
+   <link rel="stylesheet" href="assets/css/styles.css?v=network1">
 
    <title>Home - Paolo Riccardo Grasso</title>
 </head>
 
 
 <body>
+   <canvas id="network" aria-hidden="true"></canvas>
    <div class="page-loader" aria-hidden="true"><span class="nav__logo-circle">P</span></div>
 
    <div class="cursor outer"></div>
@@ -71,6 +72,7 @@
          </div>
 
          <div class="nav__buttons">
+            <button type="button" class="motion-switch link" aria-label="Pausa animazioni" title="Pausa animazioni" hidden><span></span></button>
 
             <!-- Tema -->
             <i class="ri-moon-line change-theme" id="theme-button" role="button" tabindex="0" aria-label="Cambia tema"></i>
@@ -310,6 +312,26 @@
             </article>
          </div>
 
+         <div class="tech-strip container" role="region" aria-label="Linguaggi, strumenti e tecnologie di rete">
+            <div class="tech-track">
+               <ul>
+                  <li><span style="mask-image:url(assets/tech/java.svg)"></span>Java</li>
+                  <li><span style="mask-image:url(assets/tech/c.svg)"></span>C</li>
+                  <li><span style="mask-image:url(assets/tech/cplusplus.svg)"></span>C++</li>
+                  <li><span style="mask-image:url(assets/tech/python.svg)"></span>Python</li>
+                  <li><span style="mask-image:url(assets/tech/cisco.svg)"></span>Cisco</li>
+                  <li><span style="mask-image:url(assets/tech/mikrotik.svg)"></span>MikroTik</li>
+                  <li><span style="mask-image:url(assets/tech/javascript.svg)"></span>JavaScript</li>
+                  <li><span style="mask-image:url(assets/tech/typescript.svg)"></span>TypeScript</li>
+                  <li><span style="mask-image:url(assets/tech/html5.svg)"></span>HTML5</li>
+                  <li><span style="mask-image:url(assets/tech/css.svg)"></span>CSS</li>
+                  <li><span style="mask-image:url(assets/tech/php.svg)"></span>PHP</li>
+                  <li><span style="mask-image:url(assets/tech/mysql.svg)"></span>MySQL</li>
+                  <li><span style="mask-image:url(assets/tech/git.svg)"></span>Git</li>
+                  <li><span style="mask-image:url(assets/tech/linux.svg)"></span>Linux</li>
+               </ul>
+            </div>
+         </div>
       </section>
 
 
@@ -484,6 +506,7 @@
    <!--=============== MAIN JS ===============-->
    <script src="assets/js/main.js?v=cv2027"></script>
 <script src="assets/js/transitions.js?v=cv2027"></script>
+<script src="assets/js/network.js?v=1"></script>
 </body>
 
 </html>
