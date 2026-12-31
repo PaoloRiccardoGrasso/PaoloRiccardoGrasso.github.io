@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 
 <head>
    
@@ -23,7 +23,7 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css">
+   <link rel="stylesheet" href="assets/css/styles.css?v=anilis1">
 
    <title>Home - Paolo Riccardo Grasso</title>
 </head>
@@ -331,53 +331,19 @@
             <span>Progetti</span>
          </h2>
 
-         <div class="projects__container container grid">
-            
-            <article class="projects__card">
-               <div class="projects__image">
-                  <img src="assets/img/sitofsl.png" alt="Sito Web FSL" class="projects__img">
-
-                  <a href="https://paoloriccardograsso.github.io/SitoPCTO/index.html" target="_blank" class="projects__button button link">
-                     <i class="ri-arrow-right-up-line"></i>
-                  </a>
-               </div>
-
-               <div class="projects__content">
-                  <h3 class="projects__subtitle">Sito Web</h3>
-                  <h2 class="projects__title">Sito Web FSL</h2>
-                  <p class="projects__description">Progetto PCTO per la realizzazione di un sito web responsivo.</p>
-               </div>
-
-               <div class="projects__buttons">
-                  <a href="https://paoloriccardograsso.github.io/SitoPCTO/index.html" target="_blank" class="projects__link link">
-                     <i class="ri-links-line"></i> Visualizza il sito
-                  </a>
-               </div>
-            </article>
-
-            <article class="projects__card">
-               <div class="projects__image">
-                  <img src="assets/img/gestionepalestra.png" alt="Gestione Palestra" class="projects__img">
-
-                  <a href="http://gestionepalestra.infinityfree.io/" target="_blank" class="projects__button button link">
-                     <i class="ri-arrow-right-up-line"></i>
-                  </a>
-               </div>
-
-               <div class="projects__content">
-                  <h3 class="projects__subtitle">Web App (PHP / MySQL)</h3>
-                  <h2 class="projects__title">Gestione Palestra</h2>
-                  <p class="projects__description">Sistema gestionale completo per palestra, sviluppato lato back-end con PHP e database SQL.</p>
-               </div>
-
-               <div class="projects__buttons">
-                  <a href="http://gestionepalestra.infinityfree.io/" target="_blank" class="projects__link link">
-                     <i class="ri-links-line"></i> Visualizza il progetto
-                  </a>
-               </div>
-            </article>
-
-         </div>
+         <article class="case-study container projects__card">
+            <a class="case-preview link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">
+               <img src="assets/img/anilis.jpg" width="1320" height="880" loading="lazy" alt="Apri il sito ANILIS in una nuova scheda">
+            </a>
+            <div class="case-copy">
+               <p class="projects__subtitle">Sito istituzionale multilingue</p>
+               <h3>ANILIS</h3>
+               <p>Per l’Associazione nazionale interpreti LIS ho realizzato un sito che aiuta chi cerca un interprete di Lingua dei Segni Italiana a trovarlo nella propria regione.</p>
+               <p>Gli interpreti possono consultare i documenti dell’associazione, seguire le novità e trovare le istruzioni per iscriversi.</p>
+               <a class="projects__link link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">Visita anilis.it <i class="ri-arrow-right-up-line"></i></a>
+               <a href="#contattami" id="quote-site" class="button link">Chiedi un preventivo per un sito</a>
+            </div>
+         </article>
       </section>
 
       <!--==================== CONTACT ====================-->
@@ -388,25 +354,34 @@
                   <span>Contattami</span>
                </h2>
 
-               <p class="contact__description-1">
-                  Leggerò tutte le e-mail. Inviatemi qualsiasi messaggio e vi risponderò.
-               </p>
-
-               <p class="contact__description-2">
-                  Ho bisogno del vostro <b>nome</b> e dell'<b>indirizzo e-mail</b>, 
-                  ma non riceverete nulla oltre alla mia risposta.
-               </p>
-
-
+               <p class="contact__description-1">Hai un progetto in mente? Raccontami cosa ti serve e per quando.</p>
+               <p class="contact__description-2">Ti risponderò via email per chiarire i dettagli e valutare insieme tempi e costi.</p>
                <div class="geometric-box"></div>
 
             </div>
             <div class="contact__mail">
                <h2 class="contact__title">
-                  Mandami un messaggio
+                  Come posso aiutarti?
                </h2>
 
-               <form action="" class="contact__form" id="contact-form">
+               <form action="" class="contact__form" id="contact-form" method="post">
+                  <div class="request-kind" role="group" aria-label="Tipo di richiesta">
+                     <label><input type="radio" name="tipo" value="Preventivo" checked> Preventivo</label>
+                     <label><input type="radio" name="tipo" value="Contatto"> Contatto</label>
+                  </div>
+                  <div class="contact__box">
+                     <select class="contact__input link" name="categoria" id="category" required>
+                        <option value="" disabled selected>Scegli una categoria</option>
+                        <option>Sito web</option>
+                        <option>Restyling o manutenzione</option>
+                        <option>E-commerce</option>
+                        <option>App o gestionale</option>
+                        <option>Reti informatiche</option>
+                        <option>Altro</option>
+                     </select>
+                     <label for="category" class="contact__label">Categoria</label>
+                  </div>
+                  <input type="hidden" name="user_oggetto" id="oggetto">
                   <div class="contact__group">
                      <div class="contact__box">
                         <input type="text" name="user_name" class="contact__input link" id="name" required
@@ -421,28 +396,18 @@
                      </div>
                   </div>
 
-                  <div class="contact__box">
-                     <input type="text" name="user_oggetto" class="contact__input link" id="oggetto" required
-                        placeholder="Oggetto">
-                     <label for="oggetto" class="contact__label">Oggetto</label>
-                  </div>
-
-
                   <div class="contact__box contact__area">
                      <textarea name="messaggio" id="message" class="contact__input link" required
-                        placeholder="Messaggio"></textarea>
+                        placeholder="Descrivi il tuo progetto"></textarea>
                      <label for="message" class="contact__label">Messaggio</label>
                   </div>
 
 
 
-                  <p class="contact__message" id="contact-message"></p>
-
-
                   <button type="submit" class="contact__button button link">
-                     <i class="ri-send-plane-line"></i> Invia Messaggio
+                     <i class="ri-send-plane-line"></i> <span>Richiedi preventivo</span>
                   </button>
-
+                  <p class="contact__message" id="contact-message" role="status"></p>
                </form>
             </div>
 
@@ -452,12 +417,12 @@
                <div class="contact__social-data">
                   <div>
                      <p class="contact__social-description-1">
-                        Non inviare e-mail
+                        Preferisci i social?
 
                      </p>
 
                      <p class="contact__social-description-1">
-                        Scrivimi sui miei social
+                        Scrivimi qui
                      </p>
                   </div>
 
@@ -532,7 +497,7 @@
 
 
    <!--=============== MAIN JS ===============-->
-   <script src="assets/js/main.js"></script>
+   <script src="assets/js/main.js?v=anilis1"></script>
 </body>
 
 </html>

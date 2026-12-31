@@ -41,30 +41,38 @@ window.addEventListener('scroll', shadowHeader)
 const contactForm = document.getElementById('contact-form'),
     contactMessage = document.getElementById('contact-message')
 
-const sendEmail = (e) => {
-    e.preventDefault()
-
-    // serviceID - templateID - #form - publicKey
-    emailjs.sendForm('service_t6tmi0i', 'template_56lyord', '#contact-form', 'nL5-KHbN8_dz12S5B')
-        .then(() => {
-            contactMessage.textContent = 'Message sent successfully ✅'
-
-            //rimuovi messaggio
-            setTimeout(() => {
-                contactMessage.textContent = ''
-            }, 5000)
-
-            //cancella campi
-            contactForm.reset()
-
-        }, () => {
-            contactMessage.textContent = 'An error occurred while sending the message ❌'
-        })
+const fields = contactForm.elements
+const submitButton = contactForm.querySelector('button[type="submit"]')
+function updateRequest() {
+    const quote = fields.tipo.value === 'Preventivo'
+    submitButton.querySelector('span').textContent = quote ? 'Richiedi preventivo' : 'Invia messaggio'
+    fields.messaggio.placeholder = quote ? 'Descrivi il tuo progetto' : 'Scrivi il tuo messaggio'
+    contactMessage.textContent = ''
 }
-
-contactForm.addEventListener('submit', sendEmail)
-
-
+contactForm.addEventListener('change', updateRequest)
+document.getElementById('quote-site').addEventListener('click', () => {
+    fields.tipo.value = 'Preventivo'
+    fields.categoria.value = 'Sito web'
+    updateRequest()
+})
+updateRequest()
+contactForm.addEventListener('submit', async event => {
+    event.preventDefault()
+    if (submitButton.disabled) return
+    fields.user_oggetto.value = fields.tipo.value + ' | ' + fields.categoria.value
+    submitButton.disabled = true
+    contactMessage.textContent = 'Invio in corso…'
+    try {
+        await emailjs.sendForm('service_t6tmi0i', 'template_56lyord', '#contact-form', 'nL5-KHbN8_dz12S5B')
+        contactForm.reset()
+        updateRequest()
+        contactMessage.textContent = 'Richiesta inviata. Ti risponderò via email.'
+    } catch {
+        contactMessage.textContent = 'Invio non riuscito. Riprova o scrivimi sui social.'
+    } finally {
+        submitButton.disabled = false
+    }
+})
 
 /*=============== SHOW SCROLL UP ===============*/
 const scrollUp = () => {
