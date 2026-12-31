@@ -23,7 +23,7 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css?v=network2">
+   <link rel="stylesheet" href="assets/css/styles.css?v=showcase1">
 
    <title>Home - Paolo Riccardo Grasso</title>
 </head>
@@ -343,20 +343,38 @@
             <span>Progetti</span>
          </h2>
 
-         <article class="case-study container projects__card">
-            <a class="case-preview link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">
-               <img src="assets/img/anilis.webp" width="1896" height="861" loading="lazy" alt="Apri il sito ANILIS in una nuova scheda">
-            </a>
-            <div class="case-copy">
-               <p class="projects__subtitle">Sito istituzionale multilingue</p>
+         <article class="showcase container projects__card">
+            <button type="button" class="showcase-art link" aria-haspopup="dialog" aria-label="Ingrandisci le anteprime di ANILIS">
+               <span class="showcase-screen">
+                  <span class="showcase-bar" aria-hidden="true"><i></i>anilis.it</span>
+                  <img src="assets/img/anilis.webp" width="1896" height="861" alt="ANILIS su computer">
+               </span>
+               <img class="showcase-phone" src="assets/img/anilis-mobile.jpg" width="585" height="1266" alt="ANILIS su smartphone">
+               <span class="showcase-zoom" aria-hidden="true"><i class="ri-fullscreen-line"></i></span>
+            </button>
+            <div class="showcase-copy">
+               <p class="showcase-label">01 &nbsp; / &nbsp; Sito istituzionale</p>
                <h3>ANILIS</h3>
-               <p>Per l’Associazione nazionale interpreti LIS ho realizzato un sito che aiuta chi cerca un interprete di Lingua dei Segni Italiana a trovarlo nella propria regione.</p>
-               <p>Gli interpreti possono consultare i documenti dell’associazione, seguire le novità e trovare le istruzioni per iscriversi.</p>
-               <a class="projects__link link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">Visita anilis.it <i class="ri-arrow-right-up-line"></i></a>
-               <a class="projects__link link" href="anilis.html">Scopri il progetto <i class="ri-arrow-right-line"></i></a>
-               <a href="#contattami" id="quote-site" class="button link">Chiedi un preventivo per un sito</a>
+               <p>Ho realizzato il portale multilingue dell’Associazione nazionale interpreti LIS. Chi cerca un interprete di Lingua dei Segni Italiana può trovarlo nella propria regione.</p>
+               <div class="showcase-actions">
+                  <a class="button link" href="anilis.html">Scopri il progetto <i class="ri-arrow-right-line"></i></a>
+                  <a class="showcase-external link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">Visita il sito <i class="ri-arrow-right-up-line"></i></a>
+               </div>
             </div>
          </article>
+         <div class="showcase-quote container">
+            <span>Hai in mente un sito per la tua attività?</span>
+            <a href="#contattami" id="quote-site" class="link">Chiedi un preventivo <i class="ri-arrow-right-line"></i></a>
+         </div>
+         <dialog id="showcase-view" aria-label="Anteprime del sito ANILIS">
+            <div class="showcase-tools">
+               <button type="button" data-screen="desktop" aria-pressed="true">Desktop</button>
+               <button type="button" data-screen="mobile" aria-pressed="false">Mobile</button>
+               <form method="dialog"><button aria-label="Chiudi anteprima">×</button></form>
+            </div>
+            <img src="assets/img/anilis.webp" alt="Homepage ANILIS su computer">
+         </dialog>
+         <script src="assets/js/showcase.js"></script>
       </section>
 
       <!--==================== CONTACT ====================-->
