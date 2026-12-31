@@ -41,6 +41,7 @@ window.addEventListener('scroll', shadowHeader)
 const contactForm = document.getElementById('contact-form'),
     contactMessage = document.getElementById('contact-message')
 
+if (contactForm) {
 const fields = contactForm.elements
 const submitButton = contactForm.querySelector('button[type="submit"]')
 function updateRequest() {
@@ -50,7 +51,7 @@ function updateRequest() {
     contactMessage.textContent = ''
 }
 contactForm.addEventListener('change', updateRequest)
-document.getElementById('quote-site').addEventListener('click', () => {
+document.getElementById('quote-site')?.addEventListener('click', () => {
     fields.tipo.value = 'Preventivo'
     fields.categoria.value = 'Sito web'
     updateRequest()
@@ -79,10 +80,12 @@ contactForm.addEventListener('submit', async event => {
     }
 })
 
+}
+
 /*=============== SHOW SCROLL UP ===============*/
 const scrollUp = () => {
     const scrollUp = document.getElementById('scroll-up')
-    this.scrollY >= 350 ? scrollUp.classList.add('show-scroll') : scrollUp.classList.remove('show-scroll')
+    if (scrollUp) window.scrollY >= 350 ? scrollUp.classList.add('show-scroll') : scrollUp.classList.remove('show-scroll')
 }
 window.addEventListener('scroll', scrollUp);
 
@@ -138,6 +141,7 @@ themeButton.addEventListener('click', () => {
 })
 
 /*=============== SCROLL REVEAL ANIMATION ===============*/
+if (typeof ScrollReveal === 'function') {
 const sr = ScrollReveal({
     origin: 'top',
     distance: '60px',
@@ -148,6 +152,7 @@ const sr = ScrollReveal({
 sr.reveal('.home__perfil, .about__image, .contact__mail', { origin: 'right' });
 sr.reveal('.home__name, .home__info, .about__container .section__title-1, .about__info, .contact__social, .contact__data', { origin: 'left' });
 sr.reveal('.services__card, .projects__card', { interval: 100 });
+}
 
 
 

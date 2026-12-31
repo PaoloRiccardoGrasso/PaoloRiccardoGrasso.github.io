@@ -1,27 +1,86 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" class="page-enter">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANILIS | Paolo Riccardo Grasso</title>
-<meta name="description" content="Progetto web per l’Associazione nazionale interpreti LIS.">
-<style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#17233a;background:#f4f7fb}a{color:#1454bf}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}header a{text-decoration:none;font-weight:650}main{padding-top:48px}h1{font-size:clamp(3rem,9vw,6rem);line-height:1;margin:12px 0}h2{line-height:1.2}.tag{color:#1454bf;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}p{max-width:72ch}.hero{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 40px #173a6620;margin:32px 0}.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.card{background:white;border:1px solid #dce5ef;border-radius:14px;padding:24px}.actions{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0}.btn{display:inline-block;padding:12px 20px;border-radius:9px;background:#1454bf;color:white;text-decoration:none;font-weight:650}a:focus-visible{outline:3px solid #1477e9;outline-offset:3px}footer{color:#52627a}
-</style>
+<meta name="description" content="Il progetto web ANILIS nel portfolio di Paolo Riccardo Grasso.">
+<link rel="icon" href="assets/img/shorticon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.min.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=transition1">
+<script>setTimeout(function(){document.documentElement.classList.remove('page-enter')},1500)</script>
 </head>
 <body>
-<header><a href="../index.html">Paolo Riccardo Grasso</a><a href="../index.html#progetti">Tutti i progetti</a></header>
-<main>
-<div class="tag">Progetto web · Sito istituzionale</div>
-<h1>ANILIS</h1>
-<p>Un sito per l’Associazione nazionale interpreti LIS, dedicato alla diffusione delle informazioni sulla Lingua dei Segni Italiana e alla rete degli interpreti.</p>
-<img class="hero" src="../assets/img/anilis.jpg" alt="Anteprima della pagina iniziale del sito ANILIS">
-<div class="actions"><a class="btn" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">Visita il sito ANILIS ↗</a><a class="btn" href="../index.html?tipo=Preventivo&amp;categoria=Sito%20web#contattami">Chiedi un preventivo</a></div>
-<div class="details">
-<section class="card"><h2>Il progetto</h2><p>Un portale istituzionale multilingue che presenta l’associazione e organizza notizie, documenti e informazioni per gli iscritti.</p></section>
-<section class="card"><h2>Le funzionalità</h2><p>Ricerca degli interpreti, informazioni regionali, documentazione, iscrizioni e strumenti per la consultazione dei contenuti.</p></section>
-<section class="card"><h2>L’esperienza</h2><p>Un’interfaccia adattabile a smartphone e computer, con attenzione alla leggibilità e alla navigazione.</p></section>
+<div class="page-loader" aria-hidden="true"><span class="nav__logo-circle">P</span></div>
+<header class="header" id="header">
+
+
+      <nav class="nav container">
+         <a href="index.html" class="nav__logo link">
+            <span class="nav__logo-circle">P</span>
+            <span class="nav__logo-name">Paolo Riccardo Grasso</span>
+         </a>
+
+         <div class="nav__menu" id="nav-menu">
+            <span class="nav__title">Menu</span>
+            <h3 class="nav__name">Paolo</h3>
+
+            <ul class="nav__list">
+               <li class="nav__item">
+                  <a href="index.html#home" class="nav__link link">Home</a>
+               </li>
+               <li class="nav__item">
+                  <a href="index.html#about" class="nav__link link">About me</a>
+               </li>
+               <li class="nav__item">
+                  <a href="index.html#progetti" class="nav__link active-link link">Progetti</a>
+               </li>
+               <li class="nav__item">
+                  <a href="index.html?tipo=Preventivo&amp;categoria=Sito%20web#contattami" class="nav__link nav__link-button link">Contattami</a>
+               </li>
+            </ul>
+
+            <!-- Close button -->
+            <div class="nav__close" id="nav-close">
+               <i class="ri-close-line"></i>
+            </div>
+         </div>
+
+         <div class="nav__buttons">
+
+            <!-- Tema -->
+            <i class="ri-moon-line change-theme" id="theme-button"></i>
+
+            <!-- Toggle button-->
+            <div class="nav__toggle" id="nav-toggle">
+               <i class="ri-menu-4-line"></i>
+            </div>
+         </div>
+      </nav>
+
+   </header>
+<main class="main">
+<section class="section project-detail">
+<div class="container">
+<a class="projects__link link" href="index.html#progetti"><i class="ri-arrow-left-line"></i> Tutti i progetti</a>
+<h1 class="section__title-1"><span>ANILIS</span></h1>
+<p class="project-detail__intro">Sito istituzionale per l’Associazione nazionale interpreti LIS.</p>
+<a href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer" class="project-detail__preview">
+<img src="assets/img/anilis.jpg" alt="Homepage del sito ANILIS">
+</a>
+<div class="project-detail__actions">
+<a class="button link" href="https://www.anilis.it/" target="_blank" rel="noopener noreferrer">Visita il sito <i class="ri-arrow-right-up-line"></i></a>
+<a class="button__ghost link" href="index.html?tipo=Preventivo&amp;categoria=Sito%20web#contattami">Chiedi un preventivo</a>
 </div>
+<div class="project-detail__cards">
+<article class="services__card"><div class="services__content"><h2 class="services__title">Il progetto</h2><p class="services__description">Un portale multilingue che presenta l’associazione e raccoglie notizie e documenti.</p></div></article>
+<article class="services__card"><div class="services__content"><h2 class="services__title">Funzionalità</h2><p class="services__description">Ricerca degli interpreti, informazioni regionali e istruzioni per le iscrizioni.</p></div></article>
+<article class="services__card"><div class="services__content"><h2 class="services__title">Navigazione</h2><p class="services__description">Interfaccia adattabile a smartphone e computer, con attenzione alla leggibilità.</p></div></article>
+</div>
+</div>
+</section>
 </main>
-<footer>Paolo Riccardo Grasso · Portfolio</footer>
+<footer class="footer"><div class="footer__container container"><span class="footer__copy">© Paolo Riccardo Grasso</span></div></footer>
+<script src="assets/js/main.js?v=transition1"></script>
+<script src="assets/js/transitions.js?v=transition1"></script>
 </body></html>
