@@ -1838,6 +1838,12 @@ body.dark-theme {
   margin-top: 2rem; background: var(--ink); overflow: hidden;
   position: relative; border-block: 1px solid #444;
 }
+body:not(.dark-theme) .tech-strip {
+  --ink: var(--container-color);
+  --paper: #202022;
+  --sand: #655842;
+  border-color: #bcbcbc;
+}
 .tech-strip::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg,var(--ink),transparent 6%,transparent 94%,var(--ink));
@@ -1856,7 +1862,6 @@ body.dark-theme {
 .tech-track li:nth-child(5) span,.tech-track li:nth-child(6) span { width:78px; height:46px; mask-size:78px; }
 .tech-track.running { animation: tech-scroll 42s linear infinite; }
 @keyframes tech-scroll { to { transform: translateX(-50%); } }
-@media (hover:hover) { .tech-strip:hover .tech-track { animation-play-state: paused; } }
 .motion-off .tech-strip { overflow-x: auto; }
 .motion-off .tech-track.running { animation: none; }
 .motion-off .tech-track ul[aria-hidden] { display:none; }
