@@ -4,9 +4,8 @@
 <head>
 <script>
   try {
-    const incoming = sessionStorage.getItem('portfolio-destination')
-    sessionStorage.removeItem('portfolio-destination')
-    if ((incoming === location.href || location.pathname.endsWith('/anilis.html')) &&
+    const fromProject = document.referrer && new URL(document.referrer).pathname.endsWith('/anilis.html')
+    if ((fromProject || location.pathname.endsWith('/anilis.html')) &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches &&
         localStorage.getItem('network-motion') !== 'off') {
       document.documentElement.classList.add('page-enter')
@@ -35,13 +34,18 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css?v=signal1">
+   <link rel="stylesheet" href="assets/css/styles.css?v=signal2">
 
    <title>Home - Paolo Riccardo Grasso</title>
 </head>
 
 
 <body>
+   <script>
+      try {
+        if (localStorage.getItem('selected-theme') === 'dark') document.body.classList.add('dark-theme')
+      } catch {}
+   </script>
    <canvas id="network" aria-hidden="true"></canvas>
    <div class="page-loader" aria-hidden="true">
       <div class="signal">
@@ -554,7 +558,7 @@
 
    <!--=============== MAIN JS ===============-->
    <script src="assets/js/main.js?v=cv2027"></script>
-<script src="assets/js/transitions.js?v=signal1"></script>
+<script src="assets/js/transitions.js?v=signal2"></script>
 <script src="assets/js/network.js?v=1"></script>
 </body>
 

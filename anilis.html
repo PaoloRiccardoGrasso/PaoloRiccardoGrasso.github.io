@@ -3,9 +3,8 @@
 <head>
 <script>
   try {
-    const incoming = sessionStorage.getItem('portfolio-destination')
-    sessionStorage.removeItem('portfolio-destination')
-    if ((incoming === location.href || location.pathname.endsWith('/anilis.html')) &&
+    const fromProject = document.referrer && new URL(document.referrer).pathname.endsWith('/anilis.html')
+    if ((fromProject || location.pathname.endsWith('/anilis.html')) &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches &&
         localStorage.getItem('network-motion') !== 'off') {
       document.documentElement.classList.add('page-enter')
@@ -19,10 +18,15 @@
 <meta name="description" content="Il progetto web ANILIS nel portfolio di Paolo Riccardo Grasso.">
 <link rel="icon" href="assets/img/shorticon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=signal1">
+<link rel="stylesheet" href="assets/css/styles.css?v=signal2">
 
 </head>
 <body>
+   <script>
+      try {
+        if (localStorage.getItem('selected-theme') === 'dark') document.body.classList.add('dark-theme')
+      } catch {}
+   </script>
    <canvas id="network" aria-hidden="true"></canvas>
 <div class="cursor outer" aria-hidden="true"></div><div class="cursor inner" aria-hidden="true"></div>
 <div class="page-loader" aria-hidden="true">
@@ -39,7 +43,7 @@
             <use href="#wires" transform="translate(540 0) scale(-1 1)"/>
          </svg>
          <span class="nav__logo-circle">P</span>
-         <div class="terminal"><b>&gt;_</b> <span>connect('portfolio')</span><i></i></div>
+         <div class="terminal"><b>&gt;_</b> <span>connect('ANILIS')</span><i></i></div>
       </div>
    </div>
 <header class="header" id="header">
@@ -108,6 +112,6 @@
 </main>
 <footer class="footer"><div class="footer__container container"><span class="footer__copy">© Paolo Riccardo Grasso</span></div></footer>
 <script src="assets/js/main.js?v=cv2027"></script>
-<script src="assets/js/transitions.js?v=signal1"></script>
+<script src="assets/js/transitions.js?v=signal2"></script>
 <script src="assets/js/network.js?v=1"></script>
 </body></html>
