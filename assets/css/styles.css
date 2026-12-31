@@ -1852,9 +1852,14 @@ body:not(.dark-theme) .tech-strip {
 .showcase-art {
   position:relative; border:none; width:100%; aspect-ratio:1.55; overflow:hidden;
   background-color:#164ab2;
-  background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px),radial-gradient(ellipse at 30% 5%,#5289ed,transparent 78%);
+  background-image:linear-gradient(var(--showcase-grid, #ffffff12) 1px,transparent 1px),linear-gradient(90deg,var(--showcase-grid, #ffffff12) 1px,transparent 1px),radial-gradient(ellipse at 30% 5%,var(--showcase-glow, #5289ed),transparent 78%);
   background-size:32px 32px,32px 32px,cover;
   container-type:inline-size; cursor:zoom-in;
+}
+.dark-theme .showcase-art {
+  background-color: #091528;
+  --showcase-glow: #203d67;
+  --showcase-grid: #99bfff14;
 }
 .showcase-screen,.showcase-phone {
   position:absolute; box-shadow:0 2cqw 4cqw #06184466;
