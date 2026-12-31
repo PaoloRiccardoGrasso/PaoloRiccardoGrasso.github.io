@@ -55,6 +55,11 @@ document.getElementById('quote-site').addEventListener('click', () => {
     fields.categoria.value = 'Sito web'
     updateRequest()
 })
+const requestParams = new URLSearchParams(location.search)
+if (requestParams.get('tipo') === 'Preventivo' && requestParams.get('categoria') === 'Sito web') {
+    fields.tipo.value = 'Preventivo'
+    fields.categoria.value = 'Sito web'
+}
 updateRequest()
 contactForm.addEventListener('submit', async event => {
     event.preventDefault()
