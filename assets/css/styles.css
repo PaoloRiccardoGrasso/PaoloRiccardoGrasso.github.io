@@ -1801,6 +1801,12 @@ body.dark-theme {
 
 .cursor { display: none; }
 @media (min-width: 1150px) and (pointer: fine) {
+  body.custom-pointer:has(.contact__mail:hover) .cursor.outer {
+    border-color: rgba(255, 255, 255, .637);
+  }
+  body.custom-pointer:has(.contact__mail:hover) .cursor.inner {
+    background: rgba(255, 255, 255, .349);
+  }
   .custom-pointer .cursor { display: block; position: fixed; }
   .custom-pointer, .custom-pointer :is(i,a,button,[role="button"],label,select) { cursor: none; }
 }
